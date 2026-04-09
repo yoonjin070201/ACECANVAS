@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: games
+    // Fields: hostId, status, rounds, currentRound, joinCode, roundsData (array of objects), createdAt
+    //
+    // Collection: games/{gameId}/players
+    // Fields: name, score, joinedAt, difficulty
+    //
+    // Collection: games/{gameId}/submissions
+    // Fields: playerId, playerName, content, round, aiFeedback, keywords, createdAt
+    //
+    // Collection: games/{gameId}/votes
+    // Fields: playerId, submissionId, round
+    //
+    // Collection: scraps
+    // Fields: playerId, artworkUrl, title, artist, year, description, notes, createdAt
+    //
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "snaillee524@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isHost(gameId) {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/games/$(gameId)) && 
+        get(/databases/$(database)/documents/games/$(gameId)).data.hostId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if request.auth.uid == userId || isAdmin();
+    }
+
+    match /games/{gameId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isHost(gameId) || isAdmin();
+      allow delete: if isAdmin();
+
+      match /players/{playerId} {
+        allow read: if true;
+        allow create: if true;
+        allow update: if true;
+        allow delete: if isHost(gameId) || isAdmin();
+      }
+
+      match /submissions/{submissionId} {
+        allow read: if true;
+        allow create: if true;
+        allow update: if isHost(gameId) || isAdmin();
+        allow delete: if isHost(gameId) || isAdmin();
+      }
+
+      match /votes/{voteId} {
+        allow read: if true;
+        allow create: if true;
+        allow update, delete: if true; // Allow students to change/toggle votes
+      }
+    }
+
+    match /scraps/{scrapId} {
+      allow read: if isAuthenticated() && resource.data.playerId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.playerId == request.auth.uid;
+      allow update, delete: if isAuthenticated() && resource.data.playerId == request.auth.uid;
+    }
+
+    match /hall_of_fame/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /test/{id} {
+      allow read: if true;
+    }
+  }
+}

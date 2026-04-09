@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050510] text-[#E4E3E0] font-serif;
+  }
+}
+
+.spotlight-text {
+  position: relative;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  background: radial-gradient(circle at center, rgba(255,255,255,0.2) 0%, transparent 70%);
+  padding: 2rem;
+  border-radius: 50%;
+}
+
+.museum-frame {
+  position: relative;
+  padding: 30px;
+  background: #0a0a0a;
+  border: 25px solid;
+  border-image: linear-gradient(45deg, #8a6d3b, #d4af37, #f9e27d, #d4af37, #8a6d3b) 1;
+  box-shadow: 
+    0 0 0 5px #4a3710,
+    inset 0 0 20px rgba(0,0,0,0.8),
+    0 20px 50px rgba(0,0,0,0.9);
+  transition: all 0.5s ease;
+}
+
+.museum-frame::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border: 2px solid rgba(255,255,255,0.1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gold-frame {
+  border: 50px solid transparent;
+  border-image-source: url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f9e27d'/%3E%3Cstop offset='25%25' style='stop-color:%23d4af37'/%3E%3Cstop offset='50%25' style='stop-color:%238a6d3b'/%3E%3Cstop offset='75%25' style='stop-color:%23d4af37'/%3E%3Cstop offset='100%25' style='stop-color:%23f9e27d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='150' height='150' fill='url(%23gold)'/%3E%3Cpath d='M0 0l150 150M150 0L0 150' stroke='%234a3710' stroke-width='1' opacity='0.3'/%3E%3C!-- Baroque patterns --%3E%3Cpath d='M75 20c15 0 25 10 25 25s-10 25-25 25-25-10-25-25 10-25 25-25zm-55 55c0 15 10 25 25 25s25-10 25-25-10-25-25-25-25 10-25 25zm110 0c0 15-10 25-20 25s-25-10-25-25 10-25 25-25 20 10 20 25zm-55 55c15 0 25-10 25-25s-10-25-25-25-25 10-25 25 10 25 25 25z' fill='%234a3710' fill-opacity='0.2'/%3E%3Cpath d='M30 30q45-20 90 0t0 90-90 0 0-90' fill='none' stroke='%234a3710' stroke-width='2' opacity='0.15'/%3E%3Ccircle cx='75' cy='75' r='15' fill='none' stroke='%234a3710' stroke-width='3' opacity='0.2'/%3E%3C/svg%3E");
+  border-image-slice: 50;
+  border-image-repeat: round;
+  box-shadow: 
+    0 0 0 8px #5c441a,
+    0 15px 0 #3d2d0d,
+    0 40px 80px rgba(0,0,0,1),
+    inset 0 0 40px rgba(0,0,0,0.9),
+    inset 0 0 0 4px rgba(255,255,255,0.2);
+  transform: perspective(1200px) rotateX(3deg);
+  filter: contrast(1.1) brightness(1.1);
+}
+
+.gold-frame::after {
+  content: '';
+  position: absolute;
+  inset: -50px;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0c22.091 0 40 17.909 40 40s-17.909 40-40 40S0 62.091 0 40 17.909 0 40 0zm0 15C26.193 15 15 26.193 15 40s11.193 25 25 25 25-11.193 25-25S53.807 15 40 15z' fill='%234a3710' fill-opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 1;
+  z-index: 2;
+  mix-blend-mode: multiply;
+}
+
+.gallery-bg {
+  background: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #050510 100%);
+}
+
+.text-bright {
+  color: #F5F5F0;
+}

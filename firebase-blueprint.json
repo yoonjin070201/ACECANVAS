@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "Game": {
+      "title": "Game",
+      "description": "Represents a game session.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "status": { "type": "string", "enum": ["lobby", "playing", "voting", "result", "finished"] },
+        "artworkUrl": { "type": "string" },
+        "artworkTitle": { "type": "string" },
+        "artworkArtist": { "type": "string" },
+        "artworkYear": { "type": "string" },
+        "artworkDescription": { "type": "string" },
+        "rounds": { "type": "integer" },
+        "currentRound": { "type": "integer" },
+        "joinCode": { "type": "string" },
+        "winningDescription": { "type": "string" },
+        "generatedImageUrl": { "type": "string" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "status", "rounds", "currentRound", "joinCode"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "A student participating in the game.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "score": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["상", "중", "하"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "score", "difficulty"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "A student's description.",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "content": { "type": "string" },
+        "round": { "type": "integer" },
+        "aiFeedback": { "type": "string" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerId", "playerName", "content", "round"]
+    },
+    "Scrap": {
+      "title": "Scrap",
+      "description": "A student's saved artwork.",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "year": { "type": "string" },
+        "description": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerId", "artworkUrl", "title"]
+    },
+    "HallOfFame": {
+      "title": "Hall of Fame",
+      "description": "Best works from past games.",
+      "type": "object",
+      "properties": {
+        "artworkUrl": { "type": "string" },
+        "generatedImageUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "studentName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/games/{gameId}": { "schema": { "$ref": "Game" }, "description": "Game session." },
+    "/games/{gameId}/players/{playerId}": { "schema": { "$ref": "Player" }, "description": "Players." },
+    "/games/{gameId}/submissions/{submissionId}": { "schema": { "$ref": "Submission" }, "description": "Submissions." },
+    "/scraps/{scrapId}": { "schema": { "$ref": "Scrap" }, "description": "Student scraps." },
+    "/hall_of_fame/{id}": { "schema": { "$ref": "HallOfFame" }, "description": "Hall of Fame entries." }
+  }
+}
